@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just For You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{
+      height:100vh;
+      background:radial-gradient(circle at top,#ff7eb3,#ff758c,#ff4d6d);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .hearts span{
+      position:absolute;
+      bottom:-50px;
+      color:rgba(255,255,255,0.6);
+      font-size:20px;
+      animation:float 8s linear infinite;
+    }
+    @keyframes float{
+      0%{transform:translateY(0) scale(0.8);opacity:0}
+      20%{opacity:1}
+      100%{transform:translateY(-110vh) scale(1.4);opacity:0}
+    }
+    .card{
+      background:rgba(255,255,255,0.95);
+      width:90%;
+      max-width:420px;
+      padding:30px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 20px 50px rgba(0,0,0,0.25);
+      animation:fadeIn 1s ease;
+      z-index:2;
+    }
+    h1{font-size:1.7rem;margin-bottom:15px;color:#ff4d6d}
+    p{font-size:1rem;margin-bottom:22px;line-height:1.7;color:#444}
+    button{
+      padding:12px 26px;
+      border:none;
+      border-radius:30px;
+      font-size:1rem;
+      cursor:pointer;
+      margin:6px;
+      transition:0.3s;
+    }
+    .btn{
+      background:#ff4d6d;
+      color:#fff;
+      box-shadow:0 10px 25px rgba(255,77,109,0.5);
+    }
+    .btn:hover{transform:scale(1.05)}
+    .btn2{
+      background:#eee;
+      color:#333;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(25px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .typing{
+      border-right:2px solid #ff4d6d;
+      display:inline-block;
+      padding-right:4px;
+      animation:blink 1s infinite;
+    }
+    @keyframes blink{50%{border-color:transparent}}
+  </style>
+</head>
+<body>
+
+  <div class="hearts">
+    <span style="left:10%;animation-delay:0s">❤️</span>
+    <span style="left:30%;animation-delay:2s">💖</span>
+    <span style="left:50%;animation-delay:4s">💕</span>
+    <span style="left:70%;animation-delay:1s">❤️</span>
+    <span style="left:90%;animation-delay:3s">💗</span>
+  </div>
+
+  <div class="card" id="content">
+    <h1>Hey Arya 😊</h1>
+    <p class="typing">Thoda sa time chahiye tumse…</p>
+    <br><br>
+    <button class="btn" onclick="next1()">Continue</button>
+  </div>
+
+  <script>
+    const content = document.getElementById('content');
+    const name = "Arya";
+
+    function next1(){
+      content.innerHTML = `
+        <h1>Dear ${name} 💭</h1>
+        <p>
+          Shayad main perfect words na chun paun,<br>
+          par jo feel karta hoon wo bilkul real hai.<br><br>
+          ${name}, mujhe tum pasand ho…<br>
+          kaafi time se ❤️
+        </p>
+        <p style="font-size:0.95rem;color:#555;margin-top:10px">
+          Ye meri life ka pehla moment hai jab<br>
+          mujhe kisi ki looks se pehle<br>
+          uska character sabse zyada pyara laga 💫
+        </p>
+        <button class="btn" onclick="next2()">Aage</button>
+      `;
+    }
+
+    function next2(){
+      content.innerHTML = `
+        <h1>Just for You ❤️</h1>
+        <p>
+          ${name}, main ye website isliye bana raha hoon<br>
+          kyunki tum mere liye truly special ho ✨<br><br>
+          Koi pressure nahi hai,
+          bas ek honest question…<br><br>
+          Kya tum mere saath
+          is feeling ko ek chance dogi?
+        </p>
+        <button class="btn" onclick="yes()">Yes</button>
+        <button class="btn2" onclick="time()">I need time</button>
+      `;
+    }
+
+    function yes(){
+      content.innerHTML = `
+        <h1>💖 Arya</h1>
+        <p>
+          Ye sunke dil sach me khush ho gaya 🥹<br><br>
+          Main promise karta hoon ${name},<br>
+          tumhari respect, care aur space
+          hamesha meri priority rahegi 🌸<br><br>
+          Thank you for giving us a chance ❤️
+        </p>
+      `;
+    }
+
+    function time(){
+      content.innerHTML = `
+        <h1>🤍 Arya</h1>
+        <p>
+          Koi pressure bilkul nahi 🌿<br>
+          Apna time lo.<br><br>
+          Tumhari comfort, feelings aur smile
+          mere liye sabse important hain ✨<br><br>
+          Thank you for reading this 🤍
+        </p>
+      `;
+    }
+  </script>
+</body>
+</html>
