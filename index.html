@@ -67,7 +67,6 @@
       border-right:2px solid #ff4d6d;
       display:inline-block;
       padding-right:4px;
-      animation:blink 1s infinite;
     }
     @keyframes blink{50%{border-color:transparent}}
   </style>
@@ -84,14 +83,29 @@
 
   <div class="card" id="content">
     <h1>Hey Arya 😊</h1>
-    <p class="typing">Thoda sa time chahiye tumse…</p>
+    <p class="typing" id="typing"></p>
     <br><br>
     <button class="btn" onclick="next1()">Continue</button>
   </div>
 
   <script>
     const content = document.getElementById('content');
+    const typingEl = document.getElementById('typing');
     const name = "Arya";
+
+    // Typing effect for first message
+    const text = "Thoda sa time chahiye tumse…";
+    let i = 0;
+    function typeWriter() {
+      if(i < text.length){
+        typingEl.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+      } else {
+        typingEl.style.borderRight = 'none';
+      }
+    }
+    typeWriter();
 
     function next1(){
       content.innerHTML = `
@@ -123,13 +137,13 @@
           is feeling ko ek chance dogi?
         </p>
         <button class="btn" onclick="yes()">Yes</button>
-        <button class="btn2" onclick="time()">I need time</button>
+        <button class="btn2" onclick="no()">No</button>
       `;
     }
 
     function yes(){
       content.innerHTML = `
-        <h1>💖 Arya</h1>
+        <h1>💖 ${name}</h1>
         <p>
           Ye sunke dil sach me khush ho gaya 🥹<br><br>
           Main promise karta hoon ${name},<br>
@@ -140,16 +154,15 @@
       `;
     }
 
-    function time(){
+    function no(){
       content.innerHTML = `
-        <h1>🤍 Arya</h1>
+        <h1>🤭 ${name}</h1>
         <p>
-          Koi pressure bilkul nahi 🌿<br>
-          Apna time lo.<br><br>
-          Tumhari comfort, feelings aur smile
-          mere liye sabse important hain ✨<br><br>
-          Thank you for reading this 🤍
+          Arre… No ka option nahi hai 😄<br>
+          Tumhe toh Yes bolna hi padega ❤️
         </p>
+        <button class="btn2" onclick="no()">No</button>
+        <button class="btn" onclick="yes()">Finally, Yes!</button>
       `;
     }
   </script>
