@@ -35,11 +35,11 @@
       border-radius:25px;
       text-align:center;
       box-shadow:0 20px 50px rgba(0,0,0,0.25);
-      animation:fadeIn 1s ease;
+      animation:fadeIn 0.8s ease;
       z-index:2;
     }
     h1{font-size:1.7rem;margin-bottom:15px;color:#ff4d6d}
-    p{font-size:1rem;margin-bottom:22px;line-height:1.7;color:#444}
+    p{font-size:1rem;margin-bottom:20px;line-height:1.7;color:#444}
     button{
       padding:12px 26px;
       border:none;
@@ -67,104 +67,152 @@
       border-right:2px solid #ff4d6d;
       display:inline-block;
       padding-right:4px;
+      animation:blink 1s infinite;
     }
     @keyframes blink{50%{border-color:transparent}}
+
+    /* Confetti */
+    #confetti{
+      position:fixed;
+      top:0;left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:10;
+    }
   </style>
 </head>
 <body>
 
-  <div class="hearts">
-    <span style="left:10%;animation-delay:0s">❤️</span>
-    <span style="left:30%;animation-delay:2s">💖</span>
-    <span style="left:50%;animation-delay:4s">💕</span>
-    <span style="left:70%;animation-delay:1s">❤️</span>
-    <span style="left:90%;animation-delay:3s">💗</span>
-  </div>
+<div class="hearts">
+  <span style="left:10%;animation-delay:0s">❤️</span>
+  <span style="left:30%;animation-delay:2s">💖</span>
+  <span style="left:50%;animation-delay:4s">💕</span>
+  <span style="left:70%;animation-delay:1s">❤️</span>
+  <span style="left:90%;animation-delay:3s">💗</span>
+</div>
 
-  <div class="card" id="content">
-    <h1>Hey Arya 😊</h1>
-    <p class="typing" id="typing"></p>
-    <br><br>
-    <button class="btn" onclick="next1()">Continue</button>
-  </div>
+<canvas id="confetti"></canvas>
 
-  <script>
-    const content = document.getElementById('content');
-    const typingEl = document.getElementById('typing');
-    const name = "Arya";
+<div class="card" id="content">
+  <h1>Hey Arya 😊</h1>
+  <p class="typing">Thoda sa time chahiye tumse…</p><br><br>
+  <button class="btn" onclick="next1()">Continue</button>
+</div>
 
-    // Typing effect for first message
-    const text = "Thoda sa time chahiye tumse…";
-    let i = 0;
-    function typeWriter() {
-      if(i < text.length){
-        typingEl.innerHTML += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 80);
-      } else {
-        typingEl.style.borderRight = 'none';
-      }
-    }
-    typeWriter();
+<script>
+const content = document.getElementById('content');
+const name = "Arya";
 
-    function next1(){
-      content.innerHTML = `
-        <h1>Dear ${name} 💭</h1>
-        <p>
-          Shayad main perfect words na chun paun,<br>
-          par jo feel karta hoon wo bilkul real hai.<br><br>
-          ${name}, mujhe tum pasand ho…<br>
-          kaafi time se ❤️
-        </p>
-        <p style="font-size:0.95rem;color:#555;margin-top:10px">
-          Ye meri life ka pehla moment hai jab<br>
-          mujhe kisi ki looks se pehle<br>
-          uska character sabse zyada pyara laga 💫
-        </p>
-        <button class="btn" onclick="next2()">Aage</button>
-      `;
-    }
+/* NO LOOP MESSAGES (20) */
+const noMessages = [
+  "Shayad abhi nahi…<br>par kya hum is feeling ko ek aur chance dein? 💭",
+  "Dil maanta hai thoda rukne ko,<br>par poochna phir bhi zaroori laga ❤️",
+  "Main force nahi karna chahta,<br>bas ek baar aur pooch raha hoon 🙂",
+  "Agar thoda sa bhi scope ho…<br>kya hum try kar sakte hain? ✨",
+  "Har kahani ek haan se shuru nahi hoti 💫<br>kya ye uska pause ho sakta hai?",
+  "Tumhari marzi sabse upar hai 🤍<br>par dil phir bhi pooch leta hai…",
+  "Aaj no, kal ka kya pata 🌸<br>ek aur chance?",
+  "Pressure nahi hai bilkul,<br>bas ek honest yes ya no 💭",
+  "Dil baar-baar wahi sawaal karta hai ❤️",
+  "Shayad likha ho… bas thoda late ✨",
 
-    function next2(){
-      content.innerHTML = `
-        <h1>Just for You ❤️</h1>
-        <p>
-          ${name}, main ye website isliye bana raha hoon<br>
-          kyunki tum mere liye truly special ho ✨<br><br>
-          Koi pressure nahi hai,
-          bas ek honest question…<br><br>
-          Kya tum mere saath
-          is feeling ko ek chance dogi?
-        </p>
-        <button class="btn" onclick="yes()">Yes</button>
-        <button class="btn2" onclick="no()">No</button>
-      `;
-    }
+  "Tumhari comfort meri priority hai 🤍",
+  "Bas ye jaan’na tha… kya kabhi mumkin hai?",
+  "No ke baad bhi respect wahi hai 🌸",
+  "Main yahin hoon, expectations ke bina 🙂",
+  "Dil ne kaha pooch le ek baar aur 💭",
+  "Agar jawab abhi no hai, main samajh sakta hoon 🤍",
+  "Kabhi kabhi ek loop bhi pyara hota hai 😄",
+  "Tumhare haan ka intezaar nahi, tumhara sukoon chahiye 🌿",
+  "Bas ek last baar… phir jo tum chaho 💫",
+  "Shayad aaj nahi… par kahin likha hoga ❤️"
+];
 
-    function yes(){
-      content.innerHTML = `
-        <h1>💖 ${name}</h1>
-        <p>
-          Ye sunke dil sach me khush ho gaya 🥹<br><br>
-          Main promise karta hoon ${name},<br>
-          tumhari respect, care aur space
-          hamesha meri priority rahegi 🌸<br><br>
-          Thank you for giving us a chance ❤️
-        </p>
-      `;
-    }
+let noCount = 0;
 
-    function no(){
-      content.innerHTML = `
-        <h1>🤭 ${name}</h1>
-        <p>
-          Arre… No ka option nahi hai 😄<br>
-          Tumhe toh Yes bolna hi padega ❤️
-        </p>
-        <button class="btn2" onclick="no()">No</button>
-        <button class="btn" onclick="yes()">Finally, Yes!</button>
-      `;
-    }
-  </script>
+/* CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+
+function createConfetti(){
+  for(let i=0;i<120;i++){
+    particles.push({
+      x: canvas.width/2,
+      y: canvas.height/2,
+      dx:(Math.random()-0.5)*8,
+      dy:(Math.random()-0.5)*8,
+      life:100
+    });
+  }
+}
+function animateConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    ctx.font="20px Arial";
+    ctx.fillText("❤️",p.x,p.y);
+    p.x+=p.dx; p.y+=p.dy; p.life--;
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+/* FLOW */
+function next1(){
+  content.innerHTML=`
+    <h1>Dear ${name} 💭</h1>
+    <p>
+      Shayad main perfect words na chun paun,<br>
+      par jo feel karta hoon wo bilkul real hai.<br><br>
+      ${name}, mujhe tum pasand ho…<br>
+      kaafi time se ❤️
+    </p>
+    <button class="btn" onclick="next2()">Aage</button>
+  `;
+}
+
+function next2(){
+  content.innerHTML=`
+    <h1>Just for You ❤️</h1>
+    <p>
+      Koi pressure nahi hai,<br>
+      bas ek honest question…<br><br>
+      Kya tum mere saath<br>
+      is feeling ko ek chance dogi?
+    </p>
+    <button class="btn" onclick="yes()">Yes</button>
+    <button class="btn2" onclick="no()">No</button>
+  `;
+}
+
+function yes(){
+  if(navigator.vibrate) navigator.vibrate([60,30,60]);
+  createConfetti();
+  content.innerHTML=`
+    <h1>💖 ${name}</h1>
+    <p>
+      Ye sunke dil sach me khush ho gaya 🥹<br><br>
+      Tumhari respect, care aur space<br>
+      hamesha meri priority rahegi 🌸
+    </p>
+  `;
+}
+
+function no(){
+  if(navigator.vibrate) navigator.vibrate(40);
+  const msg = noMessages[noCount % noMessages.length];
+  noCount++;
+  content.innerHTML=`
+    <h1>🤍 ${name}</h1>
+    <p>${msg}</p>
+    <button class="btn" onclick="yes()">Yes</button>
+    <button class="btn2" onclick="no()">No</button>
+  `;
+}
+</script>
 </body>
 </html>
